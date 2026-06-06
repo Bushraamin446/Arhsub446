@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMIT - Institute of Computer Education</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- BRAND COLOR PALETTE ---
+           Navy Blue: #002D62
+           Bright Yellow: #FFD700
+           Light Grey Background: #F8F9FA
+        ---------------------------- */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: #002D62;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Custom CSS-drawn logo mimicking the provided brand asset */
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #FFD700;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #002D62;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #FFD700;
+        }
+
+        .cta-btn {
+            background-color: #FFD700;
+            color: #002D62;
+            padding: 10px 24px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: #e6c200;
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, #002D62 60%, #001f42 100%);
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 55%;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: #FFD700;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            color: #e0e0e0;
+        }
+
+        .hero-graphics {
+            max-width: 40%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Stylized code dynamic graphic dashboard */
+        .abstract-dashboard {
+            width: 320px;
+            height: 320px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #FFD700;
+            border-radius: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .abstract-dashboard i {
+            font-size: 80px;
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        .abstract-dashboard::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 100%;
+            height: 100%;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        /* --- SECTION GENERIC STYLES --- */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: #002D62;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background-color: #FFD700;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* --- COURSES SECTION --- */
+        .courses-section {
+            background-color: #F8F9FA;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-bottom: 4px solid #002D62;
+        }
+
+        .course-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(0, 45, 98, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px auto;
+        }
+
+        .course-icon i {
+            font-size: 32px;
+            color: #002D62;
+        }
+
+        .course-card h3 {
+            font-size: 22px;
+            color: #002D62;
+            margin-bottom: 15px;
+        }
+
+        .course-card p {
+            color: #666666;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .course-link {
+            color: #002D62;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .course-link:hover {
+            color: #FFD700;
+        }
+
+        /* --- WHY CHOOSE US SECTION --- */
+        .features-section {
+            background-color: #FFD700;
+            color: #002D62;
+        }
+
+        .features-section .section-title {
+            color: #002D62;
+        }
+
+        .features-section .section-title::after {
+            background-color: #002D62;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .feature-item i {
+            font-size: 45px;
+            margin-bottom: 15px;
+            color: #002D62;
+        }
+
+        .feature-item h4 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* --- TESTIMONIALS SECTION --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eeeeee;
+        }
+
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .student-img {
+            width: 50px;
+            height: 50px;
+            background-color: #002D62;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .student-details h5 {
+            font-size: 16px;
+            color: #002D62;
+        }
+
+        .student-details span {
+            font-size: 13px;
+            color: #888888;
+        }
+
+        .testimonial-card p {
+            color: #555555;
+            font-style: italic;
+            font-size: 14px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #002D62;
+            color: #ffffff;
+            padding: 60px 8% 20px 8%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #FFD700;
+            position: relative;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #d0d0d0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: #FFD700;
+        }
+
+        .footer-col p {
+            color: #d0d0d0;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .footer-col p i {
+            margin-right: 10px;
+            color: #FFD700;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: #002D62;
+            background-color: #ffffff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: #FFD700;
+            color: #002D62;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 13px;
+            color: #a0a0a0;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 50px;
+                padding: 60px 5%;
+            }
+            .hero-content {
+                max-width: 100%;
+            }
+            .hero-graphics {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon">Σ</div>
+            <div class="logo-text">SMIT</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#admissions">Admissions</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+                <li><a href="#apply" class="cta-btn">Apply Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Empower Your Future with <span>In-Demand Digital Skills.</span></h1>
+            <p>Join SMIT Institute of Computer Education. Learn Graphic Design, Web Development, Digital Marketing, and more from industry experts.</p>
+            <a href="#courses" class="cta-btn">Explore Courses</a>
+        </div>
+        <div class="hero-graphics">
+            <div class="abstract-dashboard">
+                <i class="fa-solid fa-code"></i>
+                <div style="color: #ffffff; font-weight: 500; font-size: 18px;">&lt; SMIT /&gt;</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="courses-section" id="courses">
+        <h2 class="section-title">Our Featured Courses</h2>
+        <div class="course-grid">
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="fa-solid fa-bezier-curve"></i>
+                </div>
+                <h3>Graphic Designing</h3>
+                <p>Master UI/UX, branding, and visual storytelling using professional software platforms like Photoshop & Illustrator.</p>
+                <a href="#" class="course-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <h3>Web Designing & Dev</h3>
+                <p>Build beautiful, highly responsive, modern websites using structural tools like HTML, CSS, JavaScript, and WordPress.</p>
+                <a href="#" class="course-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <h3>Digital Marketing</h3>
+                <p>Learn specialized search engine visibility optimization (SEO), social media strategy, and how to run high-converting ad campaigns.</p>
+                <a href="#" class="course-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <h2 class="section-title">Why Choose SMIT?</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fa-solid fa-user-tie"></i>
+                <h4>Expert Instructors</h4>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-diagram-project"></i>
+                <h4>Hands-on Projects</h4>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-calendar-days"></i>
+                <h4>Flexible Schedules</h4>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-briefcase"></i>
+                <h4>100% Job Assistance</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Student Testimonials</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="student-info">
+                    <div class="student-img">JD</div>
+                    <div class="student-details">
+                        <h5>Jane Doe</h5>
+                        <span>Web Design Graduate</span>
+                    </div>
+                </div>
+                <p>"The structured learning environment and expert mentorship completely changed my trajectory. I launched my first client site before finishing the program!"</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="student-info">
+                    <div class="student-img">JS</div>
+                    <div class="student-details">
+                        <h5>John Smith</h5>
+                        <span>Graphic Design Alumni</span>
+                    </div>
+                </div>
+                <p>"SMIT didn't just teach me software tools; they taught me how to think like a professional designer. The portfolio I built here landed me my current agency job."</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="student-info">
+                    <div class="student-img">EC</div>
+                    <div class="student-details">
+                        <h5>Emily Chen</h5>
+                        <span>Digital Marketing Analyst</span>
+                    </div>
+                </div>
+                <p>"The real-world budget ad campaigns we practiced with gave me the direct confidence I needed to manage high-level social strategies effectively."</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo-area" style="margin-bottom: 15px;">
+                    <div class="logo-icon">Σ</div>
+                    <div class="logo-text">SMIT</div>
+                </div>
+                <p>Empowering the next generation of digital professionals through comprehensive tech education tracks.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#admissions">Admissions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><i class="fa-solid fa-location-dot"></i> 1233 Mission Street, Bay Area, CA 12705</p>
+                <p><i class="fa-solid fa-phone"></i> 090-433-5729</p>
+                <p><i class="fa-solid fa-envelope"></i> name@smit.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 SMIT Institute of Computer Education. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
+
+```
